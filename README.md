@@ -1,27 +1,25 @@
-# Front
+# MenuBuilder: painel web
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Painel em **Angular** do MenuBuilder, um sistema de cardápios digitais acessados por QR Code. Restaurantes montam e atualizam o cardápio aqui, sem nova publicação.
 
-## Development server
+Demo: https://menu-builder-front.vercel.app/login · API: [MenuBuilderBack](https://github.com/OKktsu/MenuBuilderBack)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Funcionalidades
+- Cadastro, login e aceite de convite para funcionários
+- Gestão da empresa, funcionários e cargos com permissões
+- Montagem do cardápio: categorias e itens
+- Cardápio público acessado por QR Code
+- Página de analytics
 
-## Code scaffolding
+## Stack
+- Angular 17 com componentes standalone e TypeScript
+- Tailwind CSS
+- Autenticação JWT com interceptor HTTP e guards de rota
+- Deploy na Vercel
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Como rodar
+```bash
+npm install
+npm start
+```
+Abra `http://localhost:4200`. A URL da API fica em `src/environments/`.

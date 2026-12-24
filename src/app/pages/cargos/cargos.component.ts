@@ -61,6 +61,10 @@ export class CargosComponent implements OnInit {
     });
   }
 
+  rotulo(valor: string): string {
+    return TODAS_PERMISSOES.find(p => p.valor === valor)?.label ?? valor;
+  }
+
   abrirNovo(): void {
     this.inicializarForm();
     this.painelAberto = 'novo';

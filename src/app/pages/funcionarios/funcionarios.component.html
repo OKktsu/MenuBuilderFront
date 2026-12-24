@@ -1,13 +1,13 @@
-<div class="p-6 max-w-4xl mx-auto">
+<main class="page !max-w-4xl">
 
   <!-- Header -->
   <div class="mb-6 flex items-start justify-between gap-4">
     <div>
-      <h1 class="text-2xl font-bold text-slate-900">Equipe</h1>
+      <h1 class="page-title">Equipe</h1>
       <p class="mt-1 text-sm text-slate-500">Gerencie os funcionários e convites da sua empresa.</p>
     </div>
     <button (click)="abrirModalConvite()"
-            class="flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-red-700 transition-all shadow-sm">
+            class="btn-primary">
       <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
       </svg>
@@ -34,7 +34,7 @@
               : 'border-transparent text-slate-500 hover:text-slate-700'">
       Convites
       <span *ngIf="convitesPendentes.length > 0"
-            class="ml-1.5 rounded-full bg-yellow-100 px-2 py-0.5 text-xs font-bold text-yellow-700">
+            class="ml-1.5 rounded-full bg-mostarda-100 px-2 py-0.5 text-xs font-bold text-mostarda-800">
         {{ convitesPendentes.length }}
       </span>
     </button>
@@ -78,7 +78,7 @@
             {{ f.cargoNome }}
           </span>
           <span *ngIf="!f.cargoNome && !f.isOwner"
-                class="text-xs text-slate-400 italic">Sem cargo</span>
+                class="text-xs text-slate-400">Sem cargo</span>
         </div>
 
         <!-- Ações -->
@@ -133,7 +133,7 @@
     </div>
   </ng-container>
 
-</div>
+</main>
 
 <!-- ── Modal de Convidar ──────────────────────────────────────────────────── -->
 <div *ngIf="modalConvite"
@@ -173,7 +173,7 @@
             Cancelar
           </button>
           <button type="submit" [disabled]="conviteForm.invalid || enviandoConvite || cargos.length === 0"
-                  class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-primary py-2.5 text-sm font-bold text-white hover:bg-red-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                  class="btn-primary flex-1">
             <svg *ngIf="enviandoConvite" class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
@@ -201,7 +201,7 @@
         </div>
         <div class="flex gap-3 w-full">
           <button (click)="copiarLink()"
-                  class="flex-1 rounded-xl bg-primary py-2.5 text-sm font-bold text-white hover:bg-red-700 transition-all">
+                  class="btn-primary flex-1">
             Copiar Link
           </button>
           <button (click)="fecharModalConvite()"
@@ -233,7 +233,7 @@
         Cancelar
       </button>
       <button (click)="salvarCargo()" [disabled]="!cargoSelecionado || salvandoCargo"
-              class="flex-1 rounded-xl bg-primary py-2.5 text-sm font-bold text-white hover:bg-red-700 transition-all disabled:opacity-50">
+              class="btn-primary flex-1">
         {{ salvandoCargo ? 'Salvando...' : 'Salvar' }}
       </button>
     </div>
@@ -261,7 +261,7 @@
         Cancelar
       </button>
       <button (click)="remover()"
-              class="flex-1 rounded-xl bg-red-600 py-2.5 text-sm font-bold text-white hover:bg-red-700 transition-colors">
+              class="flex-1 rounded-xl bg-red-600 py-2.5 text-sm font-bold text-white hover:bg-brand-600 transition-colors">
         Remover
       </button>
     </div>

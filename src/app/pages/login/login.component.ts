@@ -1,40 +1,28 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { MarcaComponent } from '../../shared/components/marca/marca.component';
+import { MesaComponent } from '../../shared/components/mesa/mesa.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, MarcaComponent, MesaComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent {
   email = '';
   password = '';
   isLoading = false;
   errorMessage = '';
 
-  currentSlide = 0;
-  totalSlides = 2;
-  private intervalId: any;
-
   constructor(
     private authService: AuthService,
     private router: Router
   ) {}
-
-  ngOnInit() {
-    this.startSlideshow();
-  }
-
-  ngOnDestroy() {
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
-  }
 
   onLogin() {
     this.isLoading = true;
@@ -50,21 +38,5 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.errorMessage = err.error?.message || 'E-mail ou senha inválidos.';
       }
     });
-  }
-
-  startSlideshow() {
-    if (typeof window !== 'undefined') {
-      this.intervalId = setInterval(() => {
-        this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
-      }, 5000);
-    }
-  }
-
-  setSlide(index: number) {
-    this.currentSlide = index;
-    if (this.intervalId) {
-      clearInterval(this.intervalId);
-    }
-    this.startSlideshow();
   }
 }

@@ -130,8 +130,8 @@ export class ItemListComponent implements OnInit {
   getDietaryClass(tag: string): string {
     switch (tag) {
       case 'Vegano': return 'bg-green-100 text-green-800';
-      case 'Sem Nozes': return 'bg-blue-100 text-blue-800';
-      case 'Sem Glúten': return 'bg-purple-100 text-purple-800';
+      case 'Sem Nozes': return 'bg-mostarda-100 text-mostarda-800';
+      case 'Sem Glúten': return 'bg-brand-50 text-brand-700';
       default: return 'bg-slate-100 text-slate-800';
     }
   }

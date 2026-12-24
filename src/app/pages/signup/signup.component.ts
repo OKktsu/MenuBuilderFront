@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { MarcaComponent } from '../../shared/components/marca/marca.component';
+import { MesaComponent } from '../../shared/components/mesa/mesa.component';
 
 @Component({
   selector: 'app-signup',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, MarcaComponent, MesaComponent],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })

@@ -5,11 +5,12 @@ import { ConviteService, ConviteInfoResponse } from '../../services/convite.serv
 import { AuthService } from '../../services/auth.service';
 
 type Estado = 'carregando' | 'valido' | 'invalido' | 'aceitando' | 'aceito' | 'erro';
+import { MarcaComponent } from '../../shared/components/marca/marca.component';
 
 @Component({
   selector: 'app-aceitar-convite',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, MarcaComponent],
   templateUrl: './aceitar-convite.component.html',
   styleUrl: './aceitar-convite.component.scss'
 })

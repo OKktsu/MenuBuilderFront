@@ -1,82 +1,66 @@
 <!-- Estado: carregando -->
-<div *ngIf="estado === 'carregando'" class="loading-screen">
-  <div class="spinner"></div>
-  <p>Carregando cardápio...</p>
+<div *ngIf="estado === 'carregando'" class="aviso toalha">
+  <div class="papel" role="status">
+    <h1>Só um instante</h1>
+    <p>Trazendo o cardápio...</p>
+  </div>
 </div>
 
 <!-- Estado: não encontrado -->
-<div *ngIf="estado === 'nao-encontrado'" class="error-screen">
-  <div class="error-icon">🍽️</div>
-  <h1>Cardápio não encontrado</h1>
-  <p>Este link pode estar incorreto ou o restaurante não está disponível.</p>
+<div *ngIf="estado === 'nao-encontrado'" class="aviso toalha">
+  <div class="papel">
+    <h1>Cardápio não encontrado</h1>
+    <p>O link pode estar errado ou o restaurante não está mais disponível. Confira o QR Code da mesa.</p>
+  </div>
 </div>
 
 <!-- Estado: erro genérico -->
-<div *ngIf="estado === 'erro'" class="error-screen">
-  <div class="error-icon">⚠️</div>
-  <h1>Algo deu errado</h1>
-  <p>Não foi possível carregar o cardápio. Tente novamente em alguns instantes.</p>
+<div *ngIf="estado === 'erro'" class="aviso toalha">
+  <div class="papel">
+    <h1>O cardápio não abriu</h1>
+    <p>Confira sua internet e recarregue a página em alguns instantes.</p>
+  </div>
 </div>
 
 <!-- Estado: ok -->
-<div *ngIf="estado === 'ok' && cardapio" class="cardapio-wrapper">
+<div *ngIf="estado === 'ok' && cardapio" class="cardapio toalha">
+  <div class="folha">
+    <header>
+      <img *ngIf="cardapio.logoUrl" [src]="cardapio.logoUrl" alt="" class="logo" />
+      <h1>{{ cardapio.restaurantName }}</h1>
+      <p *ngIf="menuAtivo?.openingHours">{{ menuAtivo!.openingHours }}</p>
+    </header>
 
-  <!-- Cabeçalho do restaurante -->
-  <header class="restaurant-header">
-    <div class="logo-container" *ngIf="cardapio.logoUrl">
-      <img [src]="cardapio.logoUrl" [alt]="cardapio.restaurantName" class="restaurant-logo" />
-    </div>
-    <h1 class="restaurant-name">{{ cardapio.restaurantName }}</h1>
-    <p *ngIf="menuAtivo?.openingHours" class="opening-hours">
-      {{ menuAtivo!.openingHours }}
-    </p>
-  </header>
+    <!-- Seletor de menus (quando há mais de um) -->
+    <nav *ngIf="cardapio.menus.length > 1" class="menus" aria-label="Cardápios">
+      <button *ngFor="let menu of cardapio.menus" type="button"
+        [class.ativo]="menu === menuAtivo" [attr.aria-pressed]="menu === menuAtivo"
+        (click)="selecionarMenu(menu)">{{ menu.name }}</button>
+    </nav>
 
-  <!-- Seletor de menus (quando há mais de um) -->
-  <nav *ngIf="cardapio.menus.length > 1" class="menu-tabs">
-    <button
-      *ngFor="let menu of cardapio.menus"
-      class="menu-tab"
-      [class.active]="menu === menuAtivo"
-      (click)="selecionarMenu(menu)">
-      {{ menu.name }}
-    </button>
-  </nav>
+    <!-- Atalhos para as categorias -->
+    <nav *ngIf="menuAtivo && menuAtivo.categories.length > 1" class="categorias" aria-label="Categorias">
+      <button *ngFor="let cat of menuAtivo.categories; let i = index" type="button"
+        [class.ativo]="cat === categoriaAtiva" (click)="irParaCategoria(cat, i)">{{ cat.name }}</button>
+    </nav>
 
-  <!-- Seletor de categorias -->
-  <nav *ngIf="menuAtivo && menuAtivo.categories.length > 0" class="category-tabs">
-    <button
-      *ngFor="let cat of menuAtivo.categories"
-      class="category-tab"
-      [class.active]="cat === categoriaAtiva"
-      (click)="selecionarCategoria(cat)">
-      {{ cat.name }}
-    </button>
-  </nav>
+    <main>
+      <p *ngIf="!menuAtivo || menuAtivo.categories.length === 0" class="vazio">Este cardápio ainda está sendo montado.</p>
 
-  <!-- Itens da categoria ativa -->
-  <main *ngIf="categoriaAtiva" class="items-list">
-    <div *ngFor="let item of categoriaAtiva.items" class="item-card">
-      <div class="item-info">
-        <h3 class="item-name">{{ item.name }}</h3>
-        <p *ngIf="item.description" class="item-description">{{ item.description }}</p>
-        <p *ngIf="item.ingredients" class="item-ingredients">{{ item.ingredients }}</p>
-        <div class="item-footer">
-          <span class="item-price">{{ item.price | currency:'BRL':'symbol':'1.2-2' }}</span>
-          <div *ngIf="item.tags.length > 0" class="item-tags">
-            <span *ngFor="let tag of item.tags" class="tag">{{ tag }}</span>
+      <section *ngFor="let cat of menuAtivo?.categories; let i = index" [id]="'categoria-' + i">
+        <h2>{{ cat.name }}</h2>
+        <p *ngIf="cat.items.length === 0" class="vazio">Nenhum item nesta categoria por enquanto.</p>
+
+        <article *ngFor="let item of cat.items">
+          <div class="texto">
+            <h3 class="linha-prato"><span>{{ item.name }}</span><span class="preco">{{ item.price | currency:'BRL':'symbol':'1.2-2' }}</span></h3>
+            <p *ngIf="item.description">{{ item.description }}</p>
+            <p *ngIf="item.ingredients" class="ingredientes">{{ item.ingredients }}</p>
+            <p *ngIf="item.tags.length > 0" class="tags"><span *ngFor="let tag of item.tags">{{ tag }}</span></p>
           </div>
-        </div>
-      </div>
-      <div *ngIf="item.imageUrl" class="item-image-container">
-        <img [src]="item.imageUrl" [alt]="item.name" class="item-image" />
-      </div>
-    </div>
-  </main>
-
-  <!-- Mensagem quando a categoria está vazia -->
-  <div *ngIf="categoriaAtiva && categoriaAtiva.items.length === 0" class="empty-category">
-    <p>Nenhum item disponível nesta categoria.</p>
+          <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.name" loading="lazy" />
+        </article>
+      </section>
+    </main>
   </div>
-
 </div>

@@ -1,17 +1,17 @@
 <app-loading-spinner *ngIf="loading" [message]="isEditMode ? 'Salvando alterações...' : 'Cadastrando novo item...'"></app-loading-spinner>
 
-<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+<main class="page">
   <!-- Header -->
-  <header class="mb-10 flex items-center justify-between">
+  <header class="mb-8 flex flex-wrap items-end justify-between gap-3">
     <div>
-      <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ isEditMode ? 'Editar Item' : 'Cadastrar Novo Item' }}</h2>
+      <h1 class="page-title">{{ isEditMode ? 'Editar item' : 'Novo item' }}</h1>
       <p class="mt-1 text-sm text-slate-500">Adicione um novo prato ou bebida ao seu cardápio digital.</p>
     </div>
-    <button routerLink="/items" class="text-sm font-medium text-slate-500 hover:text-slate-700 flex items-center gap-1 transition-colors">
+    <button routerLink="/items" class="shrink-0 whitespace-nowrap text-sm font-medium text-slate-500 hover:text-slate-700 flex items-center gap-1 transition-colors">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
       </svg>
-      Voltar para Lista
+      Voltar para itens
     </button>
   </header>
 
@@ -77,7 +77,7 @@
                 </svg>
               </button>
             </span>
-            <span *ngIf="!item.tags || item.tags.length === 0" class="text-sm text-slate-400 italic py-1">Nenhuma tag adicionada. Digite acima e aperte Enter.</span>
+            <span *ngIf="!item.tags || item.tags.length === 0" class="text-sm text-slate-400 py-1">Nenhuma tag adicionada. Digite acima e aperte Enter.</span>
           </div>
         </div>
       </section>
@@ -120,9 +120,6 @@
                 
                 <!-- Not Selected State -->
                 <ng-container *ngIf="!item.imagePath">
-                  <div class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none">
-                    <img src="assets/placeholder.png" class="w-full h-full object-cover">
-                  </div>
                   <div class="relative z-10 flex flex-col items-center">
                     <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-slate-400 group-hover:text-brand-accent transition-colors mb-3">
                       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -131,7 +128,7 @@
                     </div>
                     <div class="text-center">
                       <p class="text-sm font-bold text-slate-700">Clique para enviar</p>
-                      <p class="text-xs text-slate-400 mt-1">PNG, JPG ou WEBP (Max. 2MB)</p>
+                      <p class="text-xs text-slate-400 mt-1">PNG, JPG ou WEBP (até 2 MB)</p>
                     </div>
                   </div>
                 </ng-container>
@@ -145,7 +142,7 @@
                         <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
                       </svg>
                     </div>
-                    <p class="text-sm font-extrabold text-slate-800">Foto Carregada!</p>
+                    <p class="text-sm font-bold text-slate-800">Foto carregada</p>
                     <p class="text-xs text-brand-600 font-bold mt-1">Clique para alterar</p>
                   </div>
                 </ng-container>
@@ -158,15 +155,15 @@
       <!-- Actions -->
       <div class="flex flex-col gap-3 pt-6">
         <button type="submit"
-                class="w-full px-6 py-4 bg-brand-accent hover:bg-red-700 text-white text-sm font-bold rounded-xl shadow-lg shadow-red-200 transition-all transform hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:scale-100"
+                class="btn-primary w-full py-3.5"
                 [disabled]="!itemForm.valid">
           Salvar Item
         </button>
         <button type="button" routerLink="/items"
-                class="w-full px-6 py-4 border border-slate-200 rounded-xl text-sm font-bold text-slate-600 bg-white hover:bg-slate-50 focus:outline-none transition-all">
+                class="btn-secondary w-full py-3.5">
           Cancelar
         </button>
       </div>
     </div>
   </form>
-</div>
+</main>

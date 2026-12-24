@@ -197,7 +197,7 @@ export class FuncionariosComponent implements OnInit {
 
   badgeStatus(status: string): string {
     const map: Record<string, string> = {
-      Pendente:  'bg-yellow-100 text-yellow-700',
+      Pendente:  'bg-mostarda-100 text-mostarda-800',
       Aceito:    'bg-green-100 text-green-700',
       Recusado:  'bg-red-100 text-red-700',
       Expirado:  'bg-slate-100 text-slate-500'

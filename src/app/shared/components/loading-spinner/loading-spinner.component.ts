@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm font-sans anim-fade-in">
+    <div class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 anim-fade-in">
       
       <!-- Container do Spinner: Menu Book -->
       <div class="relative w-56 h-56 flex items-center justify-center">
@@ -24,17 +24,11 @@ import { CommonModule } from '@angular/common';
           </div>
         </div>
 
-        <!-- Ícone flutuante de 'Check' -->
-        <div class="absolute top-8 -right-1 bg-brand-500 text-white p-1.5 rounded-full shadow-lg animate-bounce-custom">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
       </div>
 
       <!-- Texto de Feedback -->
       <div class="mt-4 text-center">
-        <h2 class="text-xl font-bold text-slate-800 tracking-tight">
+        <h2 class="font-display text-2xl text-slate-900">
           {{ message() }}
         </h2>
       </div>
@@ -60,8 +54,8 @@ import { CommonModule } from '@angular/common';
       position: relative;
       width: 60px;
       height: 80px;
-      background: #f8fafc;
-      border: 3px solid #1e293b;
+      background: #fff;
+      border: 3px solid #2E211D;
       border-radius: 4px;
       perspective: 1000px;
     }
@@ -72,7 +66,7 @@ import { CommonModule } from '@angular/common';
       width: 50%;
       height: 100%;
       background: white;
-      border: 1.5px solid #1e293b;
+      border: 1.5px solid #2E211D;
     }
 
     .page-left {
@@ -105,8 +99,8 @@ import { CommonModule } from '@angular/common';
       left: 20%;
       width: 60%;
       height: 2px;
-      background: #e2e8f0;
-      box-shadow: 0 8px 0 #e2e8f0, 0 16px 0 #e2e8f0, 0 24px 0 #e2e8f0;
+      background: #EB9388;
+      box-shadow: 0 8px 0 #EB9388, 0 16px 0 #EB9388, 0 24px 0 #EB9388;
     }
 
     @keyframes flip-page {
@@ -124,14 +118,6 @@ import { CommonModule } from '@angular/common';
       animation: shadow-pulse 1.5s infinite ease-in-out;
     }
 
-    .animate-bounce-custom {
-      animation: float-slow 3.5s infinite ease-in-out;
-    }
-
-    @keyframes float-slow {
-      0%, 100% { transform: translateY(-30%); }
-      50% { transform: translateY(0); }
-    }
   `]
 })
 export class LoadingSpinnerComponent {

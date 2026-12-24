@@ -1,13 +1,27 @@
-<div class="flex h-screen overflow-hidden">
-  <app-sidebar 
-    [isCollapsed]="isSidebarCollapsed" 
+<div class="flex h-dvh flex-col overflow-hidden md:flex-row">
+  <!-- Celular: barra no topo que abre a gaveta -->
+  <header class="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 py-2.5 md:hidden">
+    <app-marca></app-marca>
+    <button type="button" (click)="menuAberto = true" aria-label="Abrir menu" [attr.aria-expanded]="menuAberto" class="rounded-lg p-2.5 text-slate-700 hover:bg-slate-100">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" stroke-width="2"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div *ngIf="menuAberto" class="fixed inset-0 z-40 bg-slate-900/50 md:hidden" (click)="menuAberto = false" aria-hidden="true"></div>
+
+  <app-sidebar
+    [isCollapsed]="isSidebarCollapsed && !menuAberto"
     (toggle)="toggleSidebar()"
-    class="shrink-0 transition-all duration-300"
-    [class.w-64]="!isSidebarCollapsed"
-    [class.w-20]="isSidebarCollapsed">
+    (navigated)="menuAberto = false"
+    class="shrink-0 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:w-72 max-md:shadow-2xl"
+    [class.max-md:hidden]="!menuAberto"
+    [class.md:w-64]="!isSidebarCollapsed"
+    [class.md:w-20]="isSidebarCollapsed">
   </app-sidebar>
 
-  <main class="flex-1 overflow-y-auto custom-scrollbar">
+  <div class="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
     <router-outlet></router-outlet>
-  </main>
+  </div>
 </div>

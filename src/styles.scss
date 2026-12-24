@@ -1,17 +1,72 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@fontsource/caprasimo/latin-400.css';
+@import '@fontsource/caprasimo/latin-ext-400.css';
+@import '@fontsource-variable/figtree/wght.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #f8fafc;
+@layer base {
+  body { @apply bg-slate-50 text-slate-900; }
+
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand-500; }
+
+  // O contorno do @tailwindcss/forms já marca o foco dos campos.
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
+
+  [type='text'], [type='email'], [type='password'], [type='number'], [type='url'], textarea, select {
+    &:focus { @apply border-brand-500 ring-1 ring-brand-500; }
+  }
+  [type='checkbox'], [type='radio'] { @apply text-brand-500; }
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+@layer components {
+  .page { @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10; }
+  .page-title { @apply font-display text-3xl font-normal leading-tight text-slate-900 sm:text-4xl; }
+
+  .btn {
+    @apply inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-100; }
+
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-slate-800; }
+  .field { @apply block w-full rounded-xl border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400; }
+
+  // Toalha xadrez: a marca visual do MenuBuilder.
+  .toalha {
+    --quadro: 3.5rem;
+    background-color: #fff;
+    background-image:
+      linear-gradient(90deg, rgb(207 46 32 / 0.55) 50%, transparent 50%),
+      linear-gradient(rgb(207 46 32 / 0.55) 50%, transparent 50%);
+    background-size: var(--quadro) var(--quadro);
+  }
+
+  // Linha de cardápio impresso: nome, pontinhos, preço.
+  .linha-prato {
+    @apply flex items-baseline gap-2;
+    &::before {
+      content: '';
+      order: 1;
+      flex: 1 1 1.5rem;
+      min-width: 1.5rem;
+      border-bottom: 2px dotted currentColor;
+      opacity: 0.35;
+    }
+    > :last-child { order: 2; @apply shrink-0 whitespace-nowrap tabular-nums; }
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #e2e8f0;
-  border-radius: 10px;
+.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

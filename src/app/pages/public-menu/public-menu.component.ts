@@ -46,7 +46,8 @@ export class PublicMenuComponent implements OnInit {
     this.categoriaAtiva = menu.categories[0] ?? null;
   }
 
-  selecionarCategoria(categoria: PublicCategoryModel): void {
+  irParaCategoria(categoria: PublicCategoryModel, indice: number): void {
     this.categoriaAtiva = categoria;
+    document.getElementById('categoria-' + indice)?.scrollIntoView({ behavior: 'smooth' });
   }
 }

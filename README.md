@@ -2,7 +2,11 @@
 
 Painel em **Angular** do MenuBuilder, um sistema de cardápios digitais acessados por QR Code. Restaurantes montam e atualizam o cardápio aqui, sem nova publicação.
 
-Demo: https://menu-builder-front.vercel.app/login · API: [MenuBuilderBack](https://github.com/OKktsu/MenuBuilderBack)
+**[Abrir a demonstração](https://menu-builder-front.vercel.app/login)** · entre com `demo@example.com`, senha `demo1234` · [ver o cardápio público](https://menu-builder-front.vercel.app/menu/cantina-do-largo)
+
+![Painel do MenuBuilder com a prévia do cardápio](docs/tela.webp)
+
+Este repositório é o painel. A API em ASP.NET Core está em [MenuBuilderBack](https://github.com/OKktsu/MenuBuilderBack).
 
 ## Funcionalidades
 - Cadastro, login e aceite de convite para funcionários

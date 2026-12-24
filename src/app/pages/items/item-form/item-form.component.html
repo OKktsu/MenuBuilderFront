@@ -4,10 +4,10 @@
   <!-- Header -->
   <header class="mb-10 flex items-center justify-between">
     <div>
-      <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Cadastrar Novo Item</h2>
+      <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">{{ isEditMode ? 'Editar Item' : 'Cadastrar Novo Item' }}</h2>
       <p class="mt-1 text-sm text-slate-500">Adicione um novo prato ou bebida ao seu cardápio digital.</p>
     </div>
-    <button routerLink="/menus" class="text-sm font-medium text-slate-500 hover:text-slate-700 flex items-center gap-1 transition-colors">
+    <button routerLink="/items" class="text-sm font-medium text-slate-500 hover:text-slate-700 flex items-center gap-1 transition-colors">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
       </svg>
@@ -162,7 +162,7 @@
                 [disabled]="!itemForm.valid">
           Salvar Item
         </button>
-        <button type="button" routerLink="/menus"
+        <button type="button" routerLink="/items"
                 class="w-full px-6 py-4 border border-slate-200 rounded-xl text-sm font-bold text-slate-600 bg-white hover:bg-slate-50 focus:outline-none transition-all">
           Cancelar
         </button>

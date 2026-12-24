@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { EmpresaService, EmpresaResponse } from '../../services/empresa.service';
+import { environment } from '../../../environments/environment';
+import { toDataURL } from 'qrcode';
 import { ToastService } from '../../shared/services/toast.service';
 
 @Component({
@@ -18,6 +20,9 @@ export class EmpresaComponent implements OnInit {
   saving = false;
   logoPreview: string | null = null;
   copiado = false;
+  linkCopiado = false;
+  linkCardapio = '';
+  qrCode = '';
 
   constructor(
     private fb: FormBuilder,
@@ -37,6 +42,7 @@ export class EmpresaComponent implements OnInit {
         this.form.patchValue({ nome: data.nome, logoUrl: data.logoUrl });
         this.logoPreview = data.logoUrl;
         this.loading = false;
+        this.gerarQrCode(data.slug);
       },
       error: () => {
         this.toast.show('Erro ao carregar dados da empresa.', 'error');
@@ -85,6 +91,20 @@ export class EmpresaComponent implements OnInit {
         this.saving = false;
         this.toast.show('Erro ao salvar. Tente novamente.', 'error');
       }
+    });
+  }
+
+  private gerarQrCode(slug: string): void {
+    this.linkCardapio = `${environment.frontUrl}/menu/${slug}`;
+    toDataURL(this.linkCardapio, { width: 512, margin: 2 })
+      .then(url => (this.qrCode = url))
+      .catch(() => this.toast.show('Não foi possível gerar o QR Code.', 'error'));
+  }
+
+  copiarLink(): void {
+    navigator.clipboard.writeText(this.linkCardapio).then(() => {
+      this.linkCopiado = true;
+      setTimeout(() => (this.linkCopiado = false), 2000);
     });
   }
 

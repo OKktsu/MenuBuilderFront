@@ -108,8 +108,8 @@ export class ItemFormComponent implements OnInit {
         this.toast.success(this.isEditMode ? 'Item atualizado com sucesso.' : 'Item criado com sucesso.');
         this.router.navigate(['/items']);
       },
-      error: () => {
-        this.toast.error('Erro ao salvar item. Verifique os dados e tente novamente.');
+      error: (err) => {
+        this.toast.error(err?.error?.message ?? 'Erro ao salvar item. Verifique os dados e tente novamente.');
         this.loading = false;
       }
     });

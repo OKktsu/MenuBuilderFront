@@ -36,7 +36,14 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
+    const token = this.getToken();
+    if (!token) return false;
+    // Sessão vencida conta como deslogado; sem isso o painel abre vazio, com erro em toda chamada.
+    const exp = this.decodeToken(token)?.exp;
+    if (typeof exp === 'number' && exp * 1000 > Date.now()) return true;
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    return false;
   }
 
   getToken(): string | null {
@@ -44,21 +51,22 @@ export class AuthService {
   }
 
   getUser(): { name: string; email: string } | null {
-    const user = localStorage.getItem('user');
-    if (user) {
-      return JSON.parse(user);
-    }
-
-    // Fallback: decode from JWT
+    const saved = localStorage.getItem('user');
     const token = this.getToken();
-    if (!token) return null;
+    // A API devolve nomeCompleto; no JWT o nome vem em unique_name.
+    const data = saved ? JSON.parse(saved) : token ? this.decodeToken(token) : null;
+    if (!data) return null;
+    return {
+      name:  data.nomeCompleto || data.name || data.unique_name || 'Usuário',
+      email: data.email || ''
+    };
+  }
 
+  private decodeToken(token: string): any {
     try {
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      return {
-        name:  payload.nomeCompleto || payload.name || payload.unique_name || 'Usuário',
-        email: payload.email || payload.sub || ''
-      };
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
     } catch {
       return null;
     }

@@ -6,6 +6,7 @@ import { environment } from '../../environments/environment';
 export interface EmpresaResponse {
   id: number;
   nome: string;
+  slug: string;
   logoUrl: string | null;
   codigoConvite: string;
   createdAt: string;
